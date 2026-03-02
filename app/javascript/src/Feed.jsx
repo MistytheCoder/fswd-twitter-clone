@@ -14,9 +14,9 @@ const Feed = () => {
 
   return (
     <div>
-      <h2>Latest Tweets</h2>
-      {tweets.map(tweet => (
-        <div key={tweet.id}>
+      <h2 className="feed-title">Latest Tweets</h2>
+      {tweets.map((tweet) => (
+        <div className="tweet-card" key={tweet.id}>
           <strong>@{tweet.username}</strong>: {tweet.message}
         </div>
       ))}

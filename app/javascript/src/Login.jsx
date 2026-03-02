@@ -42,27 +42,31 @@ const Login = (props) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label>Username:</label>
+    <form className="card mb-3" onSubmit={handleSubmit}>
+      <h2 className="card-title">Log in</h2>
+
+      <div className="mb-3">
+        <label className="form-label">Username</label>
         <input
+          className="form-control"
           type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
         />
       </div>
 
-      <div>
-        <label>Password:</label>
+      <div className="mb-3">
+        <label className="form-label">Password</label>
         <input
+          className="form-control"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
 
-      <button type="submit">Log In</button>
-      {error && <p>{error}</p>}
+      <button className="btn btn-primary" type="submit">Log In</button>
+      {error && <p className="alert alert-danger mt-2">{error}</p>}
     </form>
   );
 };

@@ -28,15 +28,15 @@ const Home = () => {
   // 3. Conditional rendering
   return (
     <div className="home-container">
-      <h1>Home page react is working</h1>
+      <h1 className="home-title">Home page react is working</h1>
 
       {isLoggedIn ? (
         <Feed />
       ) : (
-        <>
+        <div className="auth-grid">
           <Login onLoginSuccess={checkAuthenticated} />
           <Signup />
-        </>
+        </div>
       )}
     </div>
   );

@@ -1,0 +1,151 @@
+.home-container {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 20px;
+  border: 1px solid #e6ecf0;
+  border-radius: 12px;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.home-title {
+  margin-bottom: 20px;
+  color: #0f1419;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.auth-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d9e2ec;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.card-title {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f1419;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #536471;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.5;
+  color: #0f1419;
+  background: #fff;
+  border: 1px solid #cfd9de;
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  border-color: #1d9bf0;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(29, 155, 240, 0.2);
+}
+
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  color: #fff;
+  background: #1d9bf0;
+  border-color: #1d9bf0;
+}
+
+.btn-primary:hover {
+  background: #1a8cd8;
+  border-color: #1a8cd8;
+}
+
+.btn-outline-primary {
+  color: #1d9bf0;
+  background: transparent;
+  border-color: #1d9bf0;
+}
+
+.btn-outline-primary:hover {
+  color: #fff;
+  background: #1d9bf0;
+  border-color: #1d9bf0;
+}
+
+.alert {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+}
+
+.alert-danger {
+  color: #842029;
+  background: #f8d7da;
+  border-color: #f5c2c7;
+}
+
+.alert-info {
+  color: #055160;
+  background: #cff4fc;
+  border-color: #b6effb;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.feed-title {
+  margin: 20px 0 12px;
+  color: #0f1419;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.tweet-card {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #eff3f4;
+  border-radius: 0.75rem;
+  margin-bottom: 0.7rem;
+  background: #fff;
+  transition: background-color 0.15s ease;
+}
+
+.tweet-card:hover {
+  background: #f7f9f9;
+}

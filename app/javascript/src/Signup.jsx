@@ -44,38 +44,41 @@ const Signup = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Signup</h2>
+    <form className="card mb-3" onSubmit={handleSubmit}>
+      <h2 className="card-title">Signup</h2>
 
-      <div>
-        <label>Username:</label>
+      <div className="mb-3">
+        <label className="form-label">Username</label>
         <input
+          className="form-control"
           type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
         />
       </div>
 
-      <div>
-        <label>Email:</label>
+      <div className="mb-3">
+        <label className="form-label">Email</label>
         <input
+          className="form-control"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
 
-      <div>
-        <label>Password:</label>
+      <div className="mb-3">
+        <label className="form-label">Password</label>
         <input
+          className="form-control"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
 
-      <button type="submit">Create Account</button>
-      {message && <p>{message}</p>}
+      <button className="btn btn-outline-primary" type="submit">Create Account</button>
+      {message && <p className="alert alert-info mt-2">{message}</p>}
     </form>
   );
 };
