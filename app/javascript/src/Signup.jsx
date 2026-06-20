@@ -1,29 +1,27 @@
-import React, { useState } from "react";
+import React from "react";
+import { safeCredentials } from "./fetchHelper";
 
-const Signup = () => {
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+class Signup extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      username: "",
+      email: "",
+      password: "",
+      message: "",
+    };
+    this.handleSubmit = this.handleSubmit.bind(this);
+  }
 
-  const handleSubmit = (e) => {
+  handleSubmit(e) {
     e.preventDefault();
-    setMessage("");
+    this.setState({ message: "" });
+    const { username, email, password } = this.state;
 
-    fetch("/api/users", {
+    fetch("/api/users", safeCredentials({
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify({
-        user: {
-          username,
-          email,
-          password,
-        },
-      }),
-    })
+      body: JSON.stringify({ user: { username, email, password } }),
+    }))
       .then(async (res) => {
         const data = await res.json();
         if (!res.ok) {
@@ -33,54 +31,54 @@ const Signup = () => {
         return data;
       })
       .then(() => {
-        setMessage("Signup successful. You can now log in.");
-        setUsername("");
-        setEmail("");
-        setPassword("");
+        this.setState({
+          message: "Signup successful. You can now log in.",
+          username: "",
+          email: "",
+          password: "",
+        });
       })
-      .catch((err) => {
-        setMessage(err.message);
-      });
-  };
+      .catch((err) => this.setState({ message: err.message }));
+  }
 
-  return (
-    <form className="card mb-3" onSubmit={handleSubmit}>
-      <h2 className="card-title">Signup</h2>
+  render() {
+    const { username, email, password, message } = this.state;
 
-      <div className="mb-3">
-        <label className="form-label">Username</label>
-        <input
-          className="form-control"
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-      </div>
-
-      <div className="mb-3">
-        <label className="form-label">Email</label>
-        <input
-          className="form-control"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
-
-      <div className="mb-3">
-        <label className="form-label">Password</label>
-        <input
-          className="form-control"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </div>
-
-      <button className="btn btn-outline-primary" type="submit">Create Account</button>
-      {message && <p className="alert alert-info mt-2">{message}</p>}
-    </form>
-  );
-};
+    return (
+      <form onSubmit={this.handleSubmit}>
+        <h2>Signup</h2>
+        <div className="mb-2">
+          <label className="form-label">Username:</label>
+          <input
+            type="text"
+            className="form-control"
+            value={username}
+            onChange={(e) => this.setState({ username: e.target.value })}
+          />
+        </div>
+        <div className="mb-2">
+          <label className="form-label">Email:</label>
+          <input
+            type="email"
+            className="form-control"
+            value={email}
+            onChange={(e) => this.setState({ email: e.target.value })}
+          />
+        </div>
+        <div className="mb-2">
+          <label className="form-label">Password:</label>
+          <input
+            type="password"
+            className="form-control"
+            value={password}
+            onChange={(e) => this.setState({ password: e.target.value })}
+          />
+        </div>
+        <button type="submit" className="btn btn-success">Create Account</button>
+        {message && <p className="mt-2">{message}</p>}
+      </form>
+    );
+  }
+}
 
 export default Signup;

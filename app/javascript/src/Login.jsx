@@ -1,74 +1,66 @@
-import React, { useState } from "react";
+import React from "react";
+import { safeCredentials } from "./fetchHelper";
 
-const Login = (props) => { 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+class Login extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      username: "",
+      password: "",
+      error: "",
+    };
+    this.handleSubmit = this.handleSubmit.bind(this);
+  }
 
-  const handleSubmit = (e) => {
+  handleSubmit(e) {
     e.preventDefault();
-    setError("");
-    
-    fetch('/api/sessions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      body: JSON.stringify({
-        user: {
-          username: username,
-          password: password
-        }
+    this.setState({ error: "" });
+    const { username, password } = this.state;
+
+    fetch("/api/sessions", safeCredentials({
+      method: "POST",
+      body: JSON.stringify({ user: { username, password } }),
+    }))
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Login failed");
+        return data;
       })
-    })
-    .then(async (res) => {
-      const data = await res.json();
+      .then((data) => {
+        if (data.success) this.props.onLoginSuccess();
+      })
+      .catch((err) => this.setState({ error: err.message }));
+  }
 
-      if (!res.ok) {
-        throw new Error(data.error || "Login failed");
-      }
+  render() {
+    const { username, password, error } = this.state;
 
-      return data;
-    })
-    .then(data => {
-      if (data.success) {   
-        props.onLoginSuccess();  
-      }
-    })
-    .catch((err) => {
-      setError(err.message);
-    });
-  };
-
-  return (
-    <form className="card mb-3" onSubmit={handleSubmit}>
-      <h2 className="card-title">Log in</h2>
-
-      <div className="mb-3">
-        <label className="form-label">Username</label>
-        <input
-          className="form-control"
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-      </div>
-
-      <div className="mb-3">
-        <label className="form-label">Password</label>
-        <input
-          className="form-control"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </div>
-
-      <button className="btn btn-primary" type="submit">Log In</button>
-      {error && <p className="alert alert-danger mt-2">{error}</p>}
-    </form>
-  );
-};
+    return (
+      <form onSubmit={this.handleSubmit}>
+        <h2>Login</h2>
+        <div className="mb-2">
+          <label className="form-label">Username:</label>
+          <input
+            type="text"
+            className="form-control"
+            value={username}
+            onChange={(e) => this.setState({ username: e.target.value })}
+          />
+        </div>
+        <div className="mb-2">
+          <label className="form-label">Password:</label>
+          <input
+            type="password"
+            className="form-control"
+            value={password}
+            onChange={(e) => this.setState({ password: e.target.value })}
+          />
+        </div>
+        <button type="submit" className="btn btn-primary">Log In</button>
+        {error && <p className="text-danger mt-2">{error}</p>}
+      </form>
+    );
+  }
+}
 
 export default Login;
